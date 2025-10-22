@@ -1,0 +1,65 @@
+{% extends "admin/inicio-admin.html" %}
+{% block content %}
+
+<link rel="stylesheet" href="/static/css/info_admin.css">
+
+<div class="info-container">
+  <header class="info-header">
+    <a href="{{ url_for('admin') }}" class="tool-back">← Regresar</a>
+    <h1 class="tool-title">Modificar información</h1>
+    <div class="header-spacer"></div>
+  </header>
+
+  <div class="info-grid">
+    <main class="info-main">
+      {% if h %}
+      <form action="{{ url_for('Informacion') }}" method="POST" class="info-panel" aria-labelledby="form-title">
+        <input type="hidden" name="id" value="{{ h.id }}">
+        <h2 id="form-title" class="form-title">Editar contenido</h2>
+
+        <div class="group">
+          <label for="perfil">Resumen personal</label>
+          <textarea id="perfil" name="Perfil" rows="6" required>{{ h.Perfil }}</textarea>
+        </div>
+
+        <div class="group">
+          <label for="perfilpro">Perfil profesional</label>
+          <textarea id="perfilpro" name="PerfilPro" rows="6" required>{{ h.PerfilPro }}</textarea>
+        </div>
+
+        <div class="group">
+          <label for="xp">Experiencia</label>
+          <textarea id="xp" name="XP" rows="6" required>{{ h.XP }}</textarea>
+        </div>
+
+        <div class="row-2">
+          <div class="group">
+            <label for="fecha">Fecha de nacimiento</label>
+            <input id="fecha" name="fechaNac" type="text" value="{{ h.fecha_nacimiento }}" placeholder="YYYY-MM-DD" required>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Guardar</button>
+          <a href="{{ url_for('admin') }}" class="btn ghost">Cancelar</a>
+        </div>
+      </form>
+      {% else %}
+      <div class="empty-panel">No hay información para editar.</div>
+      {% endif %}
+    </main>
+
+    <aside class="info-aside" role="complementary">
+      <div class="aside-card">
+        <h3 class="aside-title">Ayuda rápida</h3>
+        <ul class="aside-list">
+          <li>Escribe en tono claro y breve.</li>
+          <li>Usa viñetas en “Experiencia” si lo necesitas.</li>
+          <li>La fecha debe estar en formato <strong>YYYY-MM-DD</strong>.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+{% endblock %}

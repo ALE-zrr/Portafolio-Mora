@@ -1,0 +1,61 @@
+{% extends "admin/inicio-admin.html" %}
+{% block content %}
+
+<div class="admin-shell">
+  <header class="admin-header">
+    <div class="brand">
+      <div class="brand-meta">
+        <strong class="brand-name">{{ session['usuario'] }}</strong>
+        <span class="brand-role">Administrador</span>
+      </div>
+    </div>
+    <form action="{{ url_for('logout') }}" method="GET">
+      <button type="submit" class="btn-logout">Cerrar sesión</button>
+    </form>
+  </header>
+
+
+    <main class="workspace">
+      <div class="topbar">
+        <h1 class="title">Panel de administración</h1>
+        <a href="{{ url_for('admin') }}" class="btn-back">← Regresar</a>
+      </div>
+
+      <section class="tiles">
+        <article class="tile">
+          <h3>Proyectos</h3>
+          <p>Agrega, edita o elimina proyectos del portafolio.</p>
+          <a href="Admin_proyectos" class="cta">Ir a Proyectos</a>
+        </article>
+
+        <article class="tile">
+          <h3>Información Personal</h3>
+          <p>Actualiza los datos visibles en tu sitio.</p>
+          <a href="Informacion_personal" class="cta">Ir a Información</a>
+        </article>
+
+        <article class="tile">
+          <h3>Comentarios</h3>
+          <p>Revisa y gestiona los mensajes recibidos.</p>
+          <a href="comentarios" class="cta">Ir a Comentarios</a>
+        </article>
+
+        <article class="tile">
+          <h3>Habilidades</h3>
+          <p>Administra tus habilidades y descripciones.</p>
+          <a href="skills" class="cta">Ir a Habilidades</a>
+        </article>
+      </section>
+    </main>
+
+    <aside class="preview-panel">
+      <h2 class="preview-title">Resumen rápido</h2>
+      <div class="preview-block">
+        <p class="preview-text">Estado y accesos rápidos.</p>
+        <div class="kicker">Última sesión: {{ session.get('last_login','No disponible') }}</div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "inicio.html" %}
+{% block content %}
+
+<main class="about-shell">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="profile-image">
+        <img src="/static/Imagenes/ORTIZ.jpg" alt="foto de mora" loading="lazy">
+      </div>
+      <div class="profile-content">
+        {% if info %}
+        <h1 class="name"> Sergio Mora <span class="tagline">técnico en programación</span></h1>
+        <p class="summary">{{ info.Perfil }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  {% if info %}
+  <section class="details">
+    <article class="card">
+      <h2 class="card-title">Perfil Profesional</h2>
+      <div class="card-body">
+        <p>{{ info.PerfilPro }}</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2 class="card-title">Experiencia Laboral</h2>
+      <div class="card-body">
+        <p>{{ info.XP }}</p>
+      </div>
+    </article>
+  </section>
+  {% else %}
+  <section class="empty-state">
+    <p>No hay información disponible.</p>
+  </section>
+  {% endif %}
+</main>
+
+{% endblock %}

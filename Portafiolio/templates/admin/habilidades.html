@@ -1,0 +1,77 @@
+{% extends "admin/inicio-admin.html" %}
+{% block content %}
+
+<link rel="stylesheet" href="/static/css/skills_admin.css">
+
+<div class="skills-layout-shell">
+  <header class="skills-header">
+    <a href="{{ url_for('admin') }}" class="tool-back">← Regresar</a>
+    <h1 class="tool-title">Habilidades</h1>
+    <div class="header-actions"></div>
+  </header>
+
+  <div class="skills-grid">
+    <main class="skills-main" role="main">
+      <section class="skills-form-area" aria-labelledby="new-skill-title">
+        <h2 id="new-skill-title" class="panel-title">Registrar habilidad</h2>
+        <form action="/skills" method="POST" class="form-add">
+          <label for="habilidad">Nombre</label>
+          <input id="habilidad" name="habilidad" type="text" placeholder="Ej. Python, Comunicación" required>
+
+          <label for="svg">URL del SVG</label>
+          <input id="svg" name="svg" type="text" placeholder="https://..." autocomplete="off" required>
+
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" name="descripcion" rows="5" placeholder="Breve descripción de la habilidad"
+            required></textarea>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Registrar</button>
+            <button type="reset" class="btn ghost">Limpiar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="skills-list-area" aria-labelledby="list-skill-title">
+        <h2 id="list-skill-title" class="panel-title">Listado</h2>
+
+        {% if habilidades %}
+        <div class="cards">
+          {% for h in habilidades %}
+          <article class="card" data-id="{{ h.id }}">
+            <div class="card-top">
+              <div class="card-title-wrap">
+                <h3 class="card-title">{{ h.Nombre }}</h3>
+              </div>
+              <div class="card-icon" aria-hidden="true">{{ h.Svg|safe }}</div>
+            </div>
+
+            <p class="card-desc">{{ h.Descripcion }}</p>
+
+            <div class="card-actions">
+              <form action="/eliminar_habilidad" method="POST" class="inline-form">
+                <input type="hidden" name="id" value="{{ h.id }}">
+                <button type="submit" class="btn danger">Eliminar</button>
+              </form>
+              <a href="{{ url_for('modificarh') }}?id={{ h.id }}" class="btn secondary">Modificar</a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty">No hay habilidades registradas.</p>
+        {% endif %}
+      </section>
+    </main>
+
+    <aside class="skills-rail" role="complementary" aria-label="Información">
+      <div class="stat">
+        <div class="stat-label">Total</div>
+        <div class="stat-value">{{ habilidades|length }}</div>
+      </div>
+      <div class="help">Gestiona tus habilidades desde este panel.</div>
+    </aside>
+  </div>
+</div>
+
+{% endblock %}

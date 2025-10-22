@@ -1,0 +1,51 @@
+{% extends "admin/inicio-admin.html" %}
+{% block content %}
+
+<section class="inbox-toolbar">
+  <a href="{{ url_for('admin') }}" class="btn-back">← Regresar</a>
+  <h1 class="inbox-title">Comentarios</h1>
+  <span class="pill-count">{{ mensajes|length }} en total</span>
+</section>
+
+<div class="inbox-canvas">
+  <aside class="inbox-rail">
+    <div class="stat-card">
+      <div class="stat-kicker">Total</div>
+      <div class="stat-value">{{ mensajes|length }}</div>
+    </div>
+    <div class="hint">
+      Revisa y gestiona los comentarios recibidos en tu sitio.
+    </div>
+  </aside>
+
+  <main class="inbox-main">
+    <div class="msg-grid">
+      {% for mensaje in mensajes %}
+      <article class="msg">
+        <header class="msg-head">
+          <div class="who">
+            <span class="avatar">{{ mensaje.Nombre[:1] }}</span>
+            <div class="id">
+              <strong class="name">{{ mensaje.Nombre }}</strong>
+              <a class="email" href="mailto:{{ mensaje.Correo }}">{{ mensaje.Correo }}</a>
+            </div>
+          </div>
+          <time class="date">{{ mensaje.fecha }}</time>
+        </header>
+
+        <p class="msg-body">{{ mensaje.Mensaje }}</p>
+
+        <footer class="msg-foot">
+          <span class="phone">Tel: {{ mensaje.Telefono }}</span>
+        </footer>
+      </article>
+      {% else %}
+      <article class="msg empty-card">
+        <p class="empty">No hay comentarios registrados.</p>
+      </article>
+      {% endfor %}
+    </div>
+  </main>
+</div>
+
+{% endblock %}

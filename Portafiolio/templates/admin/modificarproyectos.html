@@ -1,0 +1,82 @@
+{% extends "admin/inicio-admin.html" %}
+{% block content %}
+
+<link rel="stylesheet" href="/static/css/editarproyectos.css">
+
+
+
+<div class="project-edit-root">
+  <header class="project-header">
+    <a href="{{ url_for('admin') }}" class="tool-back">← Regresar</a>
+    <h1 class="tool-title">Modificar proyecto</h1>
+    <div class="header-actions"></div>
+  </header>
+
+  <div class="project-grid">
+    <main class="project-main">
+      {% if h %}
+      <form action="{{ url_for('modificarp') }}" method="POST" class="project-form">
+        <input type="hidden" name="id" value="{{ h.id }}">
+
+        <div class="row">
+          <label for="nombreeditar">Nombre</label>
+          <input id="nombreeditar" name="nombreeditar" type="text" value="{{ h.Nombre }}" autocomplete="off" required>
+        </div>
+
+        <div class="row">
+          <label for="link">URL del proyecto</label>
+          <input id="link" name="link" type="url" value="{{ h.link }}" placeholder="https://..." autocomplete="off"
+            required>
+        </div>
+
+        <div class="row wide">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" name="descripcion" rows="6" required>{{ h.Descripcion }}</textarea>
+        </div>
+
+        <div class="row wide">
+          <label for="svg">SVG</label>
+          <textarea id="svg" name="svg" rows="8" spellcheck="false">{{ h.Svg }}</textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Guardar</button>
+          <a href="Admin_proyectos" class="btn ghost">Cancelar</a>
+        </div>
+      </form>
+      {% else %}
+      <div class="empty">No hay proyectos para editar.</div>
+      {% endif %}
+    </main>
+
+    <aside class="project-aside" aria-hidden="true">
+      <div class="preview-card">
+        <h2 class="preview-title">Vista previa</h2>
+
+        <div class="preview-row">
+          <div class="kicker">Icono</div>
+          <div class="svg-preview">
+            {{ h.Svg | safe }}
+          </div>
+        </div>
+
+        <div class="preview-row">
+          <div class="kicker">Nombre</div>
+          <div class="preview-text">{{ h.Nombre }}</div>
+        </div>
+
+        <div class="preview-row">
+          <div class="kicker">Descripción</div>
+          <div class="preview-text">{{ h.Descripcion }}</div>
+        </div>
+
+        <div class="preview-row">
+          <div class="kicker">Enlace</div>
+          <a class="preview-link" href="{{ h.link }}" target="_blank" rel="noopener">{{ h.link }}</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+{% endblock %}

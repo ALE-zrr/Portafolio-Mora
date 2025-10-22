@@ -1,0 +1,53 @@
+<link rel="stylesheet" href="/static/css/admin_comments.css">
+
+{% extends "admin/inicio-admin.html" %}
+{% block content %}
+
+<div class="comments-shell">
+  <header class="comments-header">
+    <a href="{{ url_for('admin') }}" class="btn-back">← Regresar</a>
+    <h1 class="comments-title">Comentarios</h1>
+    <span class="pill-count">{{ mensajes|length }} en total</span>
+  </header>
+
+  <div class="comments-grid">
+    <main class="comments-main">
+      <div class="messages-list">
+        {% for mensaje in mensajes %}
+        <article class="message-card" tabindex="0">
+          <div class="message-top">
+            <div class="message-who">
+              <span class="avatar">{{ mensaje.Nombre[:1] }}</span>
+              <div class="who-meta">
+                <strong class="name">{{ mensaje.Nombre }}</strong>
+                <a class="email" href="mailto:{{ mensaje.Correo }}">{{ mensaje.Correo }}</a>
+              </div>
+            </div>
+            <time class="message-date">{{ mensaje.fecha }}</time>
+          </div>
+
+          <div class="message-body">{{ mensaje.Mensaje }}</div>
+
+          <div class="message-foot">
+            <span class="phone">Tel: {{ mensaje.Telefono }}</span>
+          </div>
+        </article>
+        {% else %}
+        <article class="message-card empty" tabindex="0">
+          <p class="empty-text">No hay comentarios registrados.</p>
+        </article>
+        {% endfor %}
+      </div>
+    </main>
+
+    <aside class="comments-rail">
+      <div class="stat">
+        <div class="stat-label">Total</div>
+        <div class="stat-value">{{ mensajes|length }}</div>
+      </div>
+      <div class="hint">Revisa y gestiona los comentarios recibidos en tu sitio.</div>
+    </aside>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "admin/inicio-admin.html" %}
+{% block content %}
+
+<header class="toolbar">
+  <a href="{{ url_for('admin') }}" class="tool-back">← Regresar</a>
+  <h1 class="tool-title">Modificar habilidad</h1>
+  <div></div>
+</header>
+
+<main class="skill-edit-shell">
+  {% if h %}
+  <section class="panel form-panel">
+    <form action="{{ url_for('modificarh') }}" method="POST" class="edit-form">
+      <input type="hidden" name="id" value="{{ h.id }}">
+
+      <div class="field">
+        <label for="nombreeditar">Nombre</label>
+        <input id="nombreeditar" type="text" name="nombreeditar" value="{{ h.Nombre }}" autocomplete="off" required>
+      </div>
+
+      <div class="field">
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" name="descripcion" rows="6" required>{{ h.Descripcion }}</textarea>
+      </div>
+
+      <div class="field">
+        <label for="svg">SVG</label>
+        <textarea id="svg" name="svg" rows="8" spellcheck="false">{{ h.Svg }}</textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn primary">Guardar</button>
+        <a href="{{ url_for('skills') }}" class="btn ghost">Cancelar</a>
+      </div>
+    </form>
+  </section>
+  {% else %}
+  <p class="empty">No hay habilidades registradas.</p>
+  {% endif %}
+</main>
+
+{% endblock %}

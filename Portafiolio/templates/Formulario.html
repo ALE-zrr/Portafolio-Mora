@@ -1,0 +1,38 @@
+{% extends "inicio.html" %}
+{% block content %}
+
+<main class="contact-shell">
+    <section class="contact-card" aria-labelledby="contact-title">
+        <h1 id="contact-title" class="contact-title">CONTÁCTAME</h1>
+
+        <form id="contact-form" action="{{ url_for('contacto') }}" method="POST" autocomplete="off" class="contact-form"
+            novalidate>
+            <div class="field-group">
+                <label for="name">Nombre</label>
+                <input id="name" name="name" type="text" placeholder="Ingresa tu nombre" required>
+            </div>
+
+            <div class="field-group">
+                <label for="phone">Celular</label>
+                <input id="phone" name="phone" type="tel" placeholder="Ingresa tu número" required>
+            </div>
+
+            <div class="field-group">
+                <label for="email">Correo electrónico</label>
+                <input id="email" name="email" type="email" placeholder="Ingresa tu correo" required>
+            </div>
+
+            <div class="field-group">
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" placeholder="Ingresa tu mensaje" rows="6" required></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button id="submit" type="submit" class="btn primary">Enviar</button>
+                <button type="reset" class="btn ghost">Limpiar</button>
+            </div>
+        </form>
+    </section>
+</main>
+
+{% endblock %}

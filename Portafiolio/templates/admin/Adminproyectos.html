@@ -1,0 +1,109 @@
+{% extends "admin/inicio-admin.html" %}
+{% block content %}
+
+<link rel="stylesheet" href="/static/css/admin_restructure.css">
+
+<div class="admin-canvas">
+  <main class="canvas-body" role="main">
+    <header class="head">
+      <div class="head-left">
+        <h1 class="title">Proyectos</h1>
+        <span class="count">{{ proyectos|length }} en total</span>
+      </div>
+      <div class="head-right">
+        <a href="{{ url_for('admin') }}" class="btn btn-ghost">Regresar</a>
+      </div>
+    </header>
+
+    <section class="composer wide" id="form-add">
+      <h2 class="section-title">Agregar nuevo</h2>
+      <form method="POST" action="/Admin_proyectos" class="form-grid">
+        <div class="field">
+          <label for="titulo">Título</label>
+          <input id="titulo" name="titulo" type="text" required>
+        </div>
+
+        <div class="field">
+          <label for="svgproyecto">URL del SVG</label>
+          <input id="svgproyecto" name="svgproyecto" type="text" autocomplete="off" required>
+        </div>
+
+        <div class="field span-2">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" name="descripcionproyecto" rows="5" placeholder="Describe brevemente tu proyecto…"
+            required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="link">URL del Proyecto</label>
+          <input id="link" name="link" type="text" autocomplete="off" required>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Agregar</button>
+          <button type="reset" class="btn btn-ghost">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="listwrap">
+      <h2 class="section-title">Listado</h2>
+      <div class="table">
+        <table role="table" aria-label="Listado de proyectos">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th class="col-desc">Descripción</th>
+              <th>Icono</th>
+              <th class="col-actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for proyecto in proyectos %}
+            <tr>
+              <td class="cell-title"><strong>{{ proyecto.Nombre }}</strong></td>
+              <td class="cell-desc"><span>{{ proyecto.Descripcion }}</span></td>
+              <td class="cell-media">
+                <div class="svg">{{ proyecto.Svg | safe }}</div>
+              </td>
+              <td class="cell-actions">
+                <a href="{{ url_for('modificarp') }}?id={{ proyecto.id }}" class="btn-pill">Modificar</a>
+                <form action="/eliminar_proyecto" method="POST" class="inline">
+                  <input type="hidden" name="id" value="{{ proyecto.id }}">
+                  <button type="submit" class="btn-danger btn-pill">Eliminar</button>
+                </form>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="5" class="empty">No hay proyectos registrados.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <aside class="rail" role="complementary" aria-label="Accesos rápidos">
+    <div class="account">
+      <div class="avatar">{{ session['usuario'][:1] }}</div>
+      <div class="who">
+        <strong class="name">{{ session['usuario'] }}</strong>
+        <span class="role">Administrador</span>
+      </div>
+    </div>
+
+    <nav class="rail-menu" role="navigation" aria-label="Menú lateral">
+      <a href="{{ url_for('admin') }}" class="rail-link">← Panel</a>
+      <a href="Informacion_personal" class="rail-link">Información</a>
+      <a href="comentarios" class="rail-link">Comentarios</a>
+      <a href="skills" class="rail-link">Habilidades</a>
+      <form action="{{ url_for('logout') }}" method="GET" class="rail-logout">
+        <button type="submit" class="rail-link rail-danger">Cerrar sesión</button>
+      </form>
+    </nav>
+  </aside>
+</div>
+
+{% endblock %}

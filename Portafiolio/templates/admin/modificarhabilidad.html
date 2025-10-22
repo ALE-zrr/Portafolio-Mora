@@ -1,0 +1,60 @@
+{% extends "admin/inicio-admin.html" %}
+{% block content %}
+
+<link rel="stylesheet" href="/static/css/skills.css">
+
+<div class="skill-edit-layout">
+  <header class="skill-header">
+    <a href="{{ url_for('skills') }}" class="tool-back">← Volver</a>
+    <h1 class="tool-title">Modificar habilidad</h1>
+    <div class="header-spacer"></div>
+  </header>
+
+  <div class="skill-grid">
+    <main class="skill-main">
+      {% if h %}
+      <form action="{{ url_for('modificarh') }}" method="POST" class="skill-form">
+        <input type="hidden" name="id" value="{{ h.id }}">
+
+        <div class="row">
+          <label for="nombreeditar">Nombre</label>
+          <input id="nombreeditar" name="nombreeditar" type="text" value="{{ h.Nombre }}" autocomplete="off" required>
+        </div>
+
+        <div class="row">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" name="descripcion" rows="5" required>{{ h.Descripcion }}</textarea>
+        </div>
+
+        <div class="row">
+          <label for="svg">SVG</label>
+          <textarea id="svg" name="svg" rows="6" spellcheck="false">{{ h.Svg }}</textarea>
+        </div>
+
+        <div class="row actions">
+          <button type="submit" class="btn primary">Guardar</button>
+          <a href="{{ url_for('skills') }}" class="btn ghost">Cancelar</a>
+        </div>
+      </form>
+      {% else %}
+      <div class="empty">No hay habilidades registradas.</div>
+      {% endif %}
+    </main>
+
+    <aside class="skill-aside" aria-hidden="true">
+      <div class="preview-card">
+        <div class="preview-head">
+          <div class="preview-title">{{ h.Nombre if h else 'Previsualización' }}</div>
+        </div>
+        <div class="preview-svg">
+          {{ h.Svg|safe if h else '' }}
+        </div>
+        <div class="preview-desc">
+          <p>{{ h.Descripcion if h else 'Aquí aparecerá la descripción.' }}</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+{% endblock %}

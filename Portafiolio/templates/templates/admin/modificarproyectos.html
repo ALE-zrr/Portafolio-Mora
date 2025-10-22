@@ -1,0 +1,73 @@
+{% extends "admin/inicio-admin.html" %}
+{% block content %}
+
+<header class="toolbar">
+  <a href="{{ url_for('admin') }}" class="tool-back">← Regresar</a>
+  <h1 class="tool-title">Modificar proyecto</h1>
+  <div></div>
+</header>
+
+<main class="project-edit-shell">
+  {% if h %}
+  <section class="project-layout">
+    <form action="{{ url_for('modificarp') }}" method="POST" class="panel edit-form">
+      <input type="hidden" name="id" value="{{ h.id }}">
+
+      <div class="field">
+        <label for="nombreeditar">Nombre</label>
+        <input id="nombreeditar" name="nombreeditar" type="text" value="{{ h.Nombre }}" autocomplete="off" required>
+      </div>
+
+      <div class="field">
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" name="descripcion" rows="6" required>{{ h.Descripcion }}</textarea>
+      </div>
+
+      <div class="field">
+        <label for="svg">SVG</label>
+        <textarea id="svg" name="svg" rows="8" spellcheck="false">{{ h.Svg }}</textarea>
+      </div>
+
+      <div class="field">
+        <label for="link">URL del proyecto</label>
+        <input id="link" name="link" type="url" value="{{ h.link }}" placeholder="https://..." autocomplete="off" required>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn primary">Guardar</button>
+        <a href="Admin_proyectos" class="btn ghost">Cancelar</a>
+      </div>
+    </form>
+
+    <aside class="panel preview-panel">
+      <h3 class="preview-title">Vista previa</h3>
+
+      <div class="preview-block">
+        <span class="kicker">Icono (SVG)</span>
+        <div class="svg-preview">
+          {{ h.Svg | safe }}
+        </div>
+      </div>
+
+      <div class="preview-block">
+        <span class="kicker">Nombre</span>
+        <div class="preview-text">{{ h.Nombre }}</div>
+      </div>
+
+      <div class="preview-block">
+        <span class="kicker">Descripción</span>
+        <div class="preview-text">{{ h.Descripcion }}</div>
+      </div>
+
+      <div class="preview-block">
+        <span class="kicker">Enlace</span>
+        <a class="preview-link" href="{{ h.link }}" target="_blank" rel="noopener">{{ h.link }}</a>
+      </div>
+    </aside>
+  </section>
+  {% else %}
+  <p class="empty">No hay habilidades registradas.</p>
+  {% endif %}
+</main>
+
+{% endblock %}

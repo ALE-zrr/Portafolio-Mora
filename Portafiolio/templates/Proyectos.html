@@ -1,0 +1,60 @@
+{% extends "inicio.html" %}
+{% block content %}
+
+<main class="projects-alt">
+  <div class="projects-container">
+    <header class="projects-hero">
+      <div class="hero-left">
+        <h1 class="projects-title">Proyectos</h1>
+        <p class="projects-sub">Trabajo seleccionado y detalles rápidos</p>
+      </div>
+      <div class="hero-right">
+        <span class="projects-meta">{{ Mproyectos|length }} proyectos</span>
+        <a href="{{ url_for('admin') }}" class="projects-admin">Panel</a>
+      </div>
+    </header>
+
+    {% if Mproyectos %}
+    <section class="projects-listing">
+      <article class="featured">
+        {% set first = Mproyectos[0] %}
+        <div class="featured-media">
+          <div class="svg-wrap">{{ first.Svg|safe }}</div>
+        </div>
+        <div class="featured-body">
+          <h2 class="featured-title">{{ first.Nombre }}</h2>
+          <p class="featured-desc">{{ first.Descripcion }}</p>
+          <div class="featured-meta">
+            <time class="featured-date">{{ first.fecha_creacion }}</time>
+            <a class="featured-link" href="{{ first.link }}" target="_blank" rel="noopener">Abrir proyecto</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="grid-list">
+        {% for proyecto in Mproyectos[1:] %}
+        <article class="mini-card">
+          <div class="mini-media">
+            <div class="svg-wrap">{{ proyecto.Svg|safe }}</div>
+          </div>
+          <div class="mini-body">
+            <h3 class="mini-title">{{ proyecto.Nombre }}</h3>
+            <p class="mini-desc">{{ proyecto.Descripcion }}</p>
+            <div class="mini-actions">
+              <time class="mini-date">{{ proyecto.fecha_creacion }}</time>
+              <a class="mini-link" href="{{ proyecto.link }}" target="_blank" rel="noopener">Ver</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% else %}
+    <section class="empty-state">
+      <p>No hay proyectos publicados.</p>
+    </section>
+    {% endif %}
+  </div>
+</main>
+
+{% endblock %}

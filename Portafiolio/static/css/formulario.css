@@ -1,0 +1,140 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(180deg, #040404, #0b0b0b);
+    color: #ffecec;
+    line-height: 1.6;
+    padding: 24px
+}
+
+.contact-shell {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 12px;
+    display: flex;
+    justify-content: center
+}
+
+.contact-card {
+    width: 100%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid rgba(255, 10, 10, 0.06);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.7)
+}
+
+.contact-title {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #ffb4b4;
+    margin-bottom: 12px;
+    text-align: center
+}
+
+.contact-form {
+    display: grid;
+    gap: 12px
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px
+}
+
+.field-group label {
+    font-size: .95rem;
+    color: #ffcfcf
+}
+
+.field-group input,
+.field-group textarea {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 10, 10, 0.06);
+    background: rgba(0, 0, 0, 0.45);
+    color: #ffdede;
+    outline: none
+}
+
+.field-group input::placeholder,
+.field-group textarea::placeholder {
+    color: #ffb4b4
+}
+
+.field-group input:focus,
+.field-group textarea:focus {
+    box-shadow: 0 0 0 4px rgba(255, 40, 40, 0.06);
+    border-color: rgba(255, 40, 40, 0.12)
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 6px
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-weight: 800;
+    color: #ffdede;
+    background: transparent;
+    border: 1px solid rgba(255, 10, 10, 0.06);
+    cursor: pointer
+}
+
+.btn.primary {
+    background: linear-gradient(90deg, #ef4444, #b91c1c);
+    color: #0b0b0b;
+    border: none
+}
+
+.btn.ghost {
+    background: transparent;
+    color: #ffcfcf
+}
+
+.empty-state {
+    text-align: center;
+    color: #ffdede;
+    padding: 14px
+}
+
+@media(max-width:680px) {
+    .contact-card {
+        padding: 16px
+    }
+
+    .contact-title {
+        font-size: 1.25rem
+    }
+
+    .form-actions {
+        flex-direction: column
+    }
+
+    .btn {
+        width: 100%
+    }
+}
+
+:focus {
+    outline: 3px solid rgba(255, 40, 40, 0.12);
+    outline-offset: 3px
+}
